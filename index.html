@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SHADOW CITY</title>
-<meta name="description" content="SHADOW CITY. A rainy street in 2041. An Android game by Mohamed.">
+<title>SHADOW CITY — demo, in development</title>
+<meta name="description" content="SHADOW CITY. A rainy street in 2041. An Android game by Mohamed. Demo build, still in development.">
 <meta name="theme-color" content="#08060f">
 <link rel="icon" href="assets/icon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SHADOW CITY">
-<meta property="og:description" content="A rainy street in 2041. Walk it. Android build, free.">
+<meta property="og:description" content="A rainy street in 2041. Walk it. Demo build, still in development. Android, free.">
 <meta property="og:image" content="assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/silkscreen-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -208,6 +208,15 @@ footer::after{content:'';position:absolute;inset:0;
   .rain,.rain2,.ticker div,h1::before,.dot{animation:none}
   html{scroll-behavior:auto}
 }
+
+.demo-badge{display:inline-flex;align-items:center;flex-wrap:wrap;gap:9px;margin:16px 0 0;
+  padding:7px 13px 7px 8px;font-family:'Silkscreen';font-size:clamp(9px,2.5vw,11px);
+  letter-spacing:.1em;text-transform:uppercase;color:var(--amber);
+  border:1px solid rgba(255,217,160,.42);background:rgba(255,217,160,.07);
+  box-shadow:3px 3px 0 rgba(0,0,0,.55);line-height:1.5}
+.demo-badge b{color:#180310;background:var(--amber);padding:2px 7px;font-weight:400;
+  letter-spacing:.14em;white-space:nowrap}
+.meta .demo-meta{color:var(--amber)}
 </style>
 </head>
 <body>
@@ -237,13 +246,14 @@ footer::after{content:'';position:absolute;inset:0;
     <div class="hero-in">
       <p class="kicker"><i aria-hidden="true"></i>2041 / Rain district</p>
       <h1>SHADOW CITY</h1>
+      <p class="demo-badge"><b>Demo</b> <span>the game is still in development</span></p>
       <p class="lede">A rainy street in 2041. You walk it, and the city keeps moving around you.</p>
       <div class="cta" id="download">
         <a class="btn" id="dl" href="#download" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
-          DOWNLOAD FOR ANDROID
+          DOWNLOAD THE DEMO
         </a>
-        <p class="meta" id="meta-line"><span>v0.1</span><span>21 DEC 2026</span><span>34 MB</span><span>ANDROID 5.0+</span></p>
+        <p class="meta" id="meta-line"><span class="demo-meta">DEMO</span><span>v0.1</span><span>21 DEC 2026</span><span>34 MB</span><span>ANDROID 5.0+</span></p>
         <a class="alt" id="alt-link" href="#install">How to install</a>
       </div>
     </div>
@@ -327,7 +337,7 @@ footer::after{content:'';position:absolute;inset:0;
     $('ver-notes').textContent = v;
     $('foot-ver').textContent = v.replace(/^v/,'');
     var bits = [v, d, s ? s.toUpperCase() : '', 'ANDROID 5.0+'].filter(Boolean);
-    $('meta-line').innerHTML = bits.map(function(t){ return '<span>' + t + '</span>'; }).join('');
+    $('meta-line').innerHTML = '<span class="demo-meta">DEMO</span>' + bits.map(function(t){ return '<span>' + t + '</span>'; }).join('');
     if (cfg.notes) $('notes').textContent = cfg.notes;
   }
   function fmtDate(iso){
